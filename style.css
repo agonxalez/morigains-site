@@ -1,59 +1,94 @@
+/* The app's own look: clean black and white, big rounded shapes, and a pixel red panda. */
 :root {
-  --bg: #fbf8f2;
-  --ink: #1f2a24;
-  --muted: #5b675f;
-  --accent: #2f8f5b;
-  --accent-ink: #ffffff;
+  color-scheme: light dark;
+  --bg: #f2f2f2;
+  --ink: #141414;
+  --muted: #6b6b70;
   --card: #ffffff;
-  --line: #e6e0d4;
+  --fill: #e4e4e6;
+  --inverse: #141414;
+  --on-inverse: #ffffff;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #141a16;
-    --ink: #eef2ec;
-    --muted: #a8b3ab;
-    --accent: #5cc48a;
-    --accent-ink: #0d1a12;
-    --card: #1c241f;
-    --line: #2c372f;
+    --bg: #000000;
+    --ink: #ffffff;
+    --muted: #a0a0a6;
+    --card: #1c1c1e;
+    --fill: #2c2c2e;
+    --inverse: #ffffff;
+    --on-inverse: #141414;
   }
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
   color: var(--ink);
-  line-height: 1.6;
 }
-a { color: var(--accent); }
-.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-header.site {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 20px 0;
-}
-header.site .brand { font-weight: 800; font-size: 1.25rem; text-decoration: none; color: var(--ink); }
-header.site nav a { margin-left: 18px; text-decoration: none; color: var(--muted); }
-header.site nav a:hover { color: var(--ink); }
-.hero { text-align: center; padding: 56px 0 40px; }
-.hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; margin: 0 0 16px; }
-.hero p.lede { font-size: 1.2rem; color: var(--muted); max-width: 560px; margin: 0 auto 28px; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+header.site { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 0; }
+header.site .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.25rem; text-decoration: none; }
+header.site .brand::before { content: ""; width: 36px; height: 36px; background: url(img/icon.png) center / contain no-repeat; image-rendering: pixelated; }
+header.site nav { display: flex; gap: 8px; }
+header.site nav a { padding: 8px 16px; border-radius: 999px; background: var(--fill); font-size: .95rem; font-weight: 600; text-decoration: none; }
+
+h1, h2, h3 { line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
 .button {
-  display: inline-block; padding: 14px 26px; border-radius: 999px;
-  background: var(--accent); color: var(--accent-ink); font-weight: 700;
-  text-decoration: none;
+  display: inline-block; padding: 16px 30px; border-radius: 999px;
+  background: var(--inverse); color: var(--on-inverse); font-weight: 700; text-decoration: none;
 }
-.button.secondary { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
-.note { font-size: 0.9rem; color: var(--muted); margin-top: 12px; }
-.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; padding: 24px 0 48px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
-.card h3 { margin: 0 0 6px; font-size: 1.05rem; }
-.card p { margin: 0; color: var(--muted); }
-article { padding: 24px 0 56px; }
-article h1 { font-size: 2rem; margin-bottom: 4px; }
-article h2 { font-size: 1.25rem; margin-top: 32px; }
+.button:active { transform: scale(.97); }
+.note { font-size: .95rem; color: var(--muted); margin: 14px 0 0; }
+
+/* First screen: words beside the station from the app's Mori page. */
+.hero { display: grid; grid-template-columns: 1fr 360px; gap: 48px; align-items: center; padding: 28px 0 64px; }
+.hero h1 { font-size: clamp(2.3rem, 6.2vw, 3.7rem); font-weight: 800; margin: 0 0 18px; }
+.hero .lede { font-size: 1.2rem; color: var(--muted); max-width: 30em; margin: 0 0 28px; }
+.scene {
+  position: relative; display: block; width: 100%; aspect-ratio: 192 / 240; padding: 0; border: 0; border-radius: 32px;
+  overflow: hidden; cursor: pointer; background: #0b1723 url(img/station.png) center 100% / 100% auto no-repeat; image-rendering: pixelated;
+}
+/* 84 x 98 frames at the scene's own scale, so the panda and the station share one pixel grid. */
+.panda { position: absolute; left: 28.1%; bottom: 26%; width: 43.75%; aspect-ratio: 84 / 98; image-rendering: pixelated;
+  background: url(img/panda-idle.png) 0 0 / 800% 100%; animation: idle 1.6s steps(8, jump-none) infinite; }
+.panda.wave { background-image: url(img/panda-wave.png); background-size: 900% 100%; animation: idle 1.1s steps(9, jump-none) 1; }
+@keyframes idle { from { background-position: 0 0; } to { background-position: 100% 0; } }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-bottom: 16px; }
+.step { background: var(--card); border-radius: 32px; padding: 28px 28px 0; overflow: hidden; display: flex; flex-direction: column; }
+.step h2 { margin: 0 0 8px; font-size: 1.5rem; }
+.step p { margin: 0 0 24px; color: var(--muted); }
+.step .shot { margin-top: auto; height: 340px; overflow: hidden; border-radius: 28px 28px 0 0; border: 6px solid var(--ink); border-bottom: 0; }
+@media (prefers-color-scheme: dark) { .step .shot { border-color: var(--fill); } }
+.step .shot img { display: block; width: 100%; height: auto; }
+.step .shot.low img { margin-top: -30%; }
+
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-bottom: 72px; }
+.fact { background: var(--card); border-radius: 24px; padding: 22px 24px; }
+.fact h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.fact p { margin: 0; color: var(--muted); }
+
+article { max-width: 720px; padding: 24px 0 64px; }
+article h1 { font-size: 2.6rem; font-weight: 800; margin: 0 0 8px; }
+article h2 { font-size: 1.35rem; margin: 40px 0 8px; }
 article .updated { color: var(--muted); margin-top: 0; }
-details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 10px 0; }
+article a { font-weight: 600; }
+details { background: var(--card); border-radius: 24px; padding: 18px 22px; margin: 12px 0; }
 details summary { font-weight: 600; cursor: pointer; }
-footer.site { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 0.9rem; }
-footer.site a { color: var(--muted); margin-right: 16px; }
+details p { margin: 10px 0 0; color: var(--muted); }
+
+footer.site { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 24px 0 48px; color: var(--muted); font-size: .95rem; }
+
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; gap: 32px; padding: 12px 0 40px; text-align: center; }
+  .hero .lede { margin-inline: auto; }
+  .scene { max-width: 400px; margin: 0 auto; }
+  .steps, .facts { grid-template-columns: 1fr; }
+  .step .shot { height: auto; aspect-ratio: 5 / 7; }
+}
+@media (prefers-reduced-motion: reduce) { .panda, .panda.wave { animation: none; } }

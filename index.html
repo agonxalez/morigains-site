@@ -3,8 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MoriGains: train for real, raise your Mori</title>
-  <meta name="description" content="MoriGains is an iPhone fitness app where your real workouts raise a virtual creature. Coming soon to the App Store.">
+  <title>MoriGains: train for real, raise your Morikin</title>
+  <meta name="description" content="MoriGains is a workout log for iPhone and iPad where your real workouts raise a little creature. Coming soon to the App Store.">
+  <meta property="og:title" content="MoriGains">
+  <meta property="og:description" content="Train for real. Raise your Morikin.">
+  <meta property="og:image" content="https://morigains.dev/img/share.png">
+  <link rel="icon" href="img/icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,34 +21,44 @@
       </nav>
     </header>
 
-    <section class="hero">
-      <h1>Train for real.<br>Raise your Mori.</h1>
-      <p class="lede">Every workout you log helps your creature grow. Lift, run and stretch, then watch your Mori get stronger right alongside you.</p>
-      <!-- Before launch: the button emails you so people can ask to be told when it's out.
-           At launch: replace href with your App Store link and swap in Apple's official
-           "Download on the App Store" badge from Apple's marketing resources. -->
-      <a class="button" href="mailto:support@morigains.dev?subject=Tell%20me%20when%20MoriGains%20launches">Tell me when it launches</a>
-      <p class="note">Coming soon to the App Store for iPhone.</p>
-    </section>
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Train for real.<br>Raise your Morikin.</h1>
+          <p class="lede">Log a workout and your egg hatches. Keep training and your Morikin gets stronger right alongside you.</p>
+          <!-- Before launch: the button emails you so people can ask to be told when it's out.
+               At launch: replace href with your App Store link and swap in Apple's official
+               "Download on the App Store" badge from Apple's marketing resources. -->
+          <a class="button" href="mailto:support@morigains.dev?subject=Tell%20me%20when%20MoriGains%20launches">Tell me when it launches</a>
+          <p class="note">Coming soon to the App Store.</p>
+        </div>
+        <button class="scene" type="button" aria-label="A pixel red panda waiting at a forest train station. Tap to say hi."><span class="panda"></span></button>
+      </section>
 
-    <section class="features">
-      <div class="card">
-        <h3>Your workouts, your creature</h3>
-        <p>Log a session and your Mori gains stats from the work you actually did.</p>
-      </div>
-      <div class="card">
-        <h3>Made for every routine</h3>
-        <p>Lifting, running and stretching all count, so the game fits how you train.</p>
-      </div>
-      <div class="card">
-        <h3>Works in the gym basement</h3>
-        <p>Logging works offline and syncs later, so a weak signal never costs you a set.</p>
-      </div>
-      <div class="card">
-        <h3>More than a tracker</h3>
-        <p>Raise more than one creature and play mini-games with the stats you earn.</p>
-      </div>
-    </section>
+      <section class="steps">
+        <div class="step">
+          <h2>Log your workout</h2>
+          <p>Lifting, running, stretching and sports all count.</p>
+          <div class="shot"><img src="img/live.webp" width="660" height="1434" alt="Logging sets of an incline dumbbell press" loading="lazy"></div>
+        </div>
+        <div class="step">
+          <h2>Watch it grow</h2>
+          <p>What you train is what your Morikin gets good at.</p>
+          <div class="shot"><img src="img/mori.webp" width="660" height="1434" alt="A red panda Morikin at its train station" loading="lazy"></div>
+        </div>
+        <div class="step">
+          <h2>Fight a giant toad</h2>
+          <p>Or race, sprint, swim and glide with the stats you earned.</p>
+          <div class="shot low"><img src="img/boss.webp" width="660" height="1434" alt="A boss battle against a giant purple toad" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="facts">
+        <div class="fact"><h3>Rest days are fine</h3><p>Taking a day off never costs you anything.</p></div>
+        <div class="fact"><h3>Works in the gym basement</h3><p>Logging works offline, so a weak signal never costs you a set.</p></div>
+        <div class="fact"><h3>No account, no ads</h3><p>There's nothing to sign up for. Your log stays on your device.</p></div>
+      </section>
+    </main>
 
     <footer class="site">
       <a href="support.html">Support</a>
@@ -52,5 +66,11 @@
       <span>&copy; 2026 MoriGains</span>
     </footer>
   </div>
+  <script>
+    // Tap the panda and it waves back.
+    const panda = document.querySelector('.panda');
+    document.querySelector('.scene').addEventListener('click', () => panda.classList.add('wave'));
+    panda.addEventListener('animationend', () => panda.classList.remove('wave'));
+  </script>
 </body>
 </html>
